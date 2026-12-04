@@ -1,0 +1,92 @@
+name: Managed Agent Broker CI/CD (.NET 10 + Next.js 14 + PBT)
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  backend-verify:
+    name: Backend (.NET 10 MVC API + FsCheck PBT + SQLite Integration)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Restore .NET Solution
+        working-directory: 03_Source
+        run: dotnet restore ManagedAgentBroker.slnx
+
+      - name: Build .NET 10 Solution
+        working-directory: 03_Source
+        run: dotnet build ManagedAgentBroker.slnx -c Release --no-restore
+
+      - name: Run Backend Unit, FsCheck PBT & WebApplicationFactory Tests
+        working-directory: 03_Source
+        run: dotnet test ManagedAgentBroker.slnx -c Release --no-build --verbosity normal
+
+  frontend-verify:
+    name: Frontend (Next.js 14 + fast-check PBT + Security Copy Lint)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: 03_Source/src/frontend/package-lock.json
+
+      - name: Install Frontend Dependencies
+        working-directory: 03_Source/src/frontend
+        run: npm ci || npm install
+
+      - name: TypeScript Typecheck
+        working-directory: 03_Source/src/frontend
+        run: npx tsc --noEmit
+
+      - name: Run Frontend fast-check PBT Suite
+        working-directory: 03_Source/src/frontend
+        run: npm test
+
+      - name: Assert Zero Retired Pre-SLA / 30-Day Deferral Strings
+        run: |
+          if grep -rnE 'รอสัญญา 30 วัน|ผ่อนผันส่งสัญญา|ผ่อนผัน 30 วัน' 03_Source/src; then
+            echo "Found deprecated 30-day deferral wording!"
+            exit 1
+          fi
+
+      - name: Build Production Next.js Bundle
+        working-directory: 03_Source/src/frontend
+        run: npm run build
+
+  e2e-verify:
+    name: Playwright E2E Workflow Verification
+    needs: [frontend-verify]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Install Monorepo & Frontend Dependencies
+        run: |
+          cd 03_Source && npm install
+          cd src/frontend && (npm ci || npm install)
+
+      - name: Install Chromium Browser
+        working-directory: 03_Source
+        run: npx playwright install --with-deps chromium
+
+      - name: Run Playwright E2E Suite
+        working-directory: 03_Source
+        run: npm run test:e2e

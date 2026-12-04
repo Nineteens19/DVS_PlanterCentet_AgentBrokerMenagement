@@ -1,0 +1,46 @@
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+using ManagedAgentBroker.Domain.DTOs;
+
+namespace ManagedAgentBroker.Infrastructure.Services
+{
+    public interface IApprovalWorkflowService
+    {
+        Task<AgentApplicationDto> ForwardToExecutiveAsync(
+            Guid applicationId,
+            ForwardToExecutiveCommand cmd,
+            string forwardedByUserId,
+            CancellationToken ct = default);
+
+        Task<AgentApplicationDto> ProcessDecisionAsync(
+            Guid applicationId,
+            ProcessApprovalDecisionCommand cmd,
+            string approverUserId,
+            CancellationToken ct = default);
+
+        Task<AgentApplicationDto> TriageLegalRejectAsync(
+            Guid applicationId,
+            HoReworkTriageRequest request,
+            string hoUserId,
+            CancellationToken ct = default);
+
+        Task<AgentApplicationDto> BranchResubmitAfterLegalRejectAsync(
+            Guid applicationId,
+            string? notes,
+            string branchUserId,
+            CancellationToken ct = default);
+
+        Task<AgentApplicationDto> ResubmitPostReworkAsync(
+            Guid applicationId,
+            PostReworkResubmitRequest request,
+            string hoUserId,
+            CancellationToken ct = default);
+
+        Task<AgentApplicationDto> ConfirmReworkAtPremiumAsync(
+            Guid applicationId,
+            string? note,
+            string premiumUserId,
+            CancellationToken ct = default);
+    }
+}

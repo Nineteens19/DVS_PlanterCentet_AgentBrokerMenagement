@@ -1,0 +1,22 @@
+{
+  "name": "managed-agent-broker-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Insurance Agent & Broker Management System Monorepo",
+  "scripts": {
+    "dev:frontend": "cd src/frontend && npm run dev",
+    "dev:backend": "dotnet run --project src/backend/ManagedAgentBroker.API",
+    "dev": "npm run dev:frontend",
+    "build:frontend": "cd src/frontend && npm run build",
+    "build:backend": "dotnet build ManagedAgentBroker.slnx",
+    "test:frontend": "cd src/frontend && npm test",
+    "test:backend": "dotnet test ManagedAgentBroker.slnx",
+    "test:e2e": "playwright test",
+    "docker:up": "docker compose up --build -d",
+    "docker:down": "docker compose down"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.52.0",
+    "playwright": "^1.63.0"
+  }
+}
