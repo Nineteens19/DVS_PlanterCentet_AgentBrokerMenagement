@@ -163,6 +163,24 @@ namespace ManagedAgentBroker.API.Controllers
                 checkedAt = DateTime.UtcNow
             });
         }
+
+        /// <summary>
+        /// GET /api/v1/approval/audit/{applicationId}
+        /// Returns sequential approval transactions including comments, responders, and timestamps.
+        /// </summary>
+        [HttpGet("audit/{applicationId:guid}")]
+        public async Task<IActionResult> GetAuditTimeline(Guid applicationId, CancellationToken ct)
+        {
+            try
+            {
+                return Ok(await _teamsApprovalService.GetAuditTimelineAsync(applicationId, ct));
+            }
+            catch (KeyNotFoundException ex)
+            {
+                _logger.LogWarning(ex, "Application not found for audit timeline: {AppId}", applicationId);
+                return NotFound(new { error = ex.Message });
+            }
+        }
         /// <summary>
         /// GET /api/v1/approval/audit/{applicationId}/export-pdf
         /// Generates and downloads the ISO 27001-compliant electronic signature audit certificate PDF.

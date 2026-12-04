@@ -45,3 +45,7 @@ appsettings.Production.json
 # Temporary Logs
 logs/
 *.log
+
+# Power Platform Build / Deployment Artifacts
+03_Source/power-automate/*.zip
+03_Source/power-automate/deployment-settings.json

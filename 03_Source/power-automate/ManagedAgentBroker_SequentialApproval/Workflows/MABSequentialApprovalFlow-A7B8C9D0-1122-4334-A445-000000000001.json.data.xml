@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Workflow WorkflowId="{a7b8c9d0-1122-4334-a445-000000000001}" Name="MAB Sequential Approval Flow" Description="HTTP API Sequential Approval Flow (Subject, Detail, Ordered Approver Emails, DocumentUrl) with HTTP Callback carrying Approve/Reject outcome, comments, and step results." xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <JsonFileName>/Workflows/MABSequentialApprovalFlow-A7B8C9D0-1122-4334-A445-000000000001.json</JsonFileName>
+  <Type>1</Type>
+  <Subprocess>0</Subprocess>
+  <Category>5</Category>
+  <Mode>0</Mode>
+  <Scope>4</Scope>
+  <OnDemand>0</OnDemand>
+  <TriggerOnCreate>0</TriggerOnCreate>
+  <TriggerOnDelete>0</TriggerOnDelete>
+  <AsyncAutodelete>0</AsyncAutodelete>
+  <SyncWorkflowLogOnFailure>0</SyncWorkflowLogOnFailure>
+  <StateCode>0</StateCode>
+  <StatusCode>1</StatusCode>
+  <RunAs>1</RunAs>
+  <IsTransacted>1</IsTransacted>
+  <IntroducedVersion>1.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <RendererObjectTypeCode>0</RendererObjectTypeCode>
+  <IsCustomProcessingStepAllowedForOtherPublishers>1</IsCustomProcessingStepAllowedForOtherPublishers>
+  <ModernFlowType>1</ModernFlowType>
+  <PrimaryEntity>none</PrimaryEntity>
+  <LocalizedNames>
+    <LocalizedName languagecode="1054" description="MAB Sequential Approval Flow" />
+  </LocalizedNames>
+  <Descriptions>
+    <Description languagecode="1054" description="Sequential API-driven Power Automate Approval Flow for Managed Agent Broker (P2026-009)" />
+  </Descriptions>
+</Workflow>

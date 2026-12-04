@@ -720,6 +720,8 @@ export interface AuditTimelineResponse {
 
 export interface TriggerTeamsApprovalCommand {
   applicationId: string;
+  subject?: string;
+  detail?: string;
   approvers?: ApproverStep[];
   approver1Email: string;
   approver1Name: string;

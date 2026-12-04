@@ -32,12 +32,20 @@ namespace ManagedAgentBroker.Infrastructure.Services
             CancellationToken ct = default);
 
         /// <summary>
-        /// Checks whether a callback with the given ApplicationId and FlowRunId has already been processed (Idempotency).
+        /// Checks whether a callback with the given ApplicationId and FlowRunId (and optional StageNumber) has already been processed.
         /// </summary>
         Task<bool> IsCallbackAlreadyProcessedAsync(
             Guid applicationId,
             string flowRunId,
             CancellationToken ct = default);
+
+        Task<bool> IsCallbackAlreadyProcessedAsync(
+            Guid applicationId,
+            string flowRunId,
+            int stageNumber,
+            CancellationToken ct = default);
+
+        Task<object> GetAuditTimelineAsync(Guid applicationId, CancellationToken ct = default);
     }
 }
 

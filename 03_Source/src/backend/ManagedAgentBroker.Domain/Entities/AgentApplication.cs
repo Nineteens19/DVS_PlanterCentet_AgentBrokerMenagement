@@ -252,6 +252,16 @@ namespace ManagedAgentBroker.Domain.Entities
             AddDomainEvent(new ApprovalStageProgressedEvent(Id, previous, newStage, DateTimeOffset.UtcNow));
         }
 
+        public void RecordSequentialApprovalCompleted(string userId)
+        {
+            var previous = CurrentApprovalStage;
+            CurrentApprovalStage = ApprovalStageEnum.Approved;
+            HasMdSignedBefore = true;
+            MdSignedAt = DateTimeOffset.UtcNow;
+            MdApproverId = userId;
+            AddDomainEvent(new ApprovalStageProgressedEvent(Id, previous, CurrentApprovalStage, DateTimeOffset.UtcNow));
+        }
+
         public void ResetToHeadOfficeReview(string reason, string userId)
         {
             if (Status == ApplicationStatus.PendingExecutiveApproval)

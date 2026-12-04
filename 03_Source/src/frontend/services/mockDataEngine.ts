@@ -1902,13 +1902,20 @@ const RawMockDataEngine = {
   triggerTeamsApproval: async (command: any) => {
     const app = MOCK_APPLICATIONS.find((a) => a.id === command.applicationId);
     if (app) assertScreeningPassed(app);
+    const ordered = Array.isArray(command.approvers) ? command.approvers : [];
+    const firstApprover = ordered[0]?.user;
+    const secondApprover = ordered[1]?.user;
+    const a1Email = command.approver1Email || firstApprover?.email || firstApprover?.userPrincipalName || ordered[0]?.email || '';
+    const a1Name = command.approver1Name || firstApprover?.displayNameTh || firstApprover?.displayName || ordered[0]?.name || '';
+    const a2Email = command.approver2Email || secondApprover?.email || secondApprover?.userPrincipalName || ordered[1]?.email;
+    const a2Name = command.approver2Name || secondApprover?.displayNameTh || secondApprover?.displayName || ordered[1]?.name;
     if (app) {
       app.status = 'PendingExecutiveApproval';
       app.statusDisplayNameTh = STATUS_LABELS_TH['PendingExecutiveApproval'];
-      app.approver1Email = command.approver1Email;
-      app.approver1Name = command.approver1Name;
-      app.approver2Email = command.approver2Email;
-      app.approver2Name = command.approver2Name;
+      app.approver1Email = a1Email;
+      app.approver1Name = a1Name;
+      app.approver2Email = a2Email;
+      app.approver2Name = a2Name;
       app.signingDocumentUrl = command.signingDocumentUrl;
       app.currentApprovalStage = 'PendingApprover1';
     }
@@ -1918,7 +1925,7 @@ const RawMockDataEngine = {
       trackingId: `TRK-${Date.now()}`,
       initialStage: 2,
       status: 'PendingExecutiveApproval',
-      approver1Email: command.approver1Email,
+      approver1Email: a1Email,
       dispatchedAt: new Date().toISOString(),
       isSuccessful: true,
     };

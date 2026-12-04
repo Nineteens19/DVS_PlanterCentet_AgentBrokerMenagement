@@ -204,8 +204,12 @@ export default function ReviewPage() {
       if (!activeApp.signingDocumentUrl) {
         throw new Error('กรุณาระบุลิงก์สัญญาบน SharePoint ให้เรียบร้อยก่อน');
       }
+      const applicantDisplayName = `${activeApp.profile?.titleTh || ''}${activeApp.profile?.firstNameTh || ''} ${activeApp.profile?.lastNameTh || ''}`.trim();
+      const summaryDetail = `คำขอแต่งตั้งตัวแทน ${applicantDisplayName} วงเงิน ฿${activeApp.requestedCreditLimit.toLocaleString()} สาขา ${activeApp.branchName}`;
       return apiClient.triggerTeamsApproval({
         applicationId: activeApp.id,
+        subject: `ขออนุมัติแต่งตั้งตัวแทน/นายหน้า (${activeApp.applicationNumber}) - ${applicantDisplayName}`,
+        detail: summaryDetail,
         approvers: approverSelection.approvers,
         approver1Email: approverSelection.approver1.email || approverSelection.approver1.userPrincipalName || '',
         approver1Name: approverSelection.approver1.displayNameTh || approverSelection.approver1.displayName || '',
@@ -216,7 +220,7 @@ export default function ReviewPage() {
         signingDocumentUrl: activeApp.signingDocumentUrl,
         signingDocumentSource: activeApp.signingDocumentType || 'ExternalReference',
         contractSha256Checksum: activeApp.signingDocumentSha256,
-        notes: `คำขอแต่งตั้งตัวแทน ${activeApp.profile?.titleTh || ''}${activeApp.profile?.firstNameTh || ''} ${activeApp.profile?.lastNameTh || ''} วงเงิน ฿${activeApp.requestedCreditLimit.toLocaleString()} สาขา ${activeApp.branchName}`,
+        notes: summaryDetail,
       });
     },
     onSuccess: () => {
